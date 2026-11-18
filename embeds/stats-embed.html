@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>設計競賽教學經歷 Banner</title>
+    <!-- 引入 Tailwind CSS 以實現響應式設計 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入 Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans TC"', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            blue: '#4A81B8', // 原圖標題的藍色
+                            red: '#E60012',  // 原圖數字的紅色
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* 自定義網格背景，呼應原圖的方形點陣設計 */
+        .bg-grid-pattern {
+            background-color: #f8fafc;
+            background-image: radial-gradient(#cbd5e1 2px, transparent 2px);
+            background-size: 32px 32px;
+        }
+        
+        /* 數字跳動動畫過渡 */
+        .counter-value {
+            font-variant-numeric: tabular-nums;
+        }
+
+        /* 彩色漸層文字 */
+        .text-colorful {
+            background: linear-gradient(to right, #ef4444, #f97316, #f59e0b, #10b981, #3b82f6, #8b5cf6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            color: transparent;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 flex items-center justify-center min-h-screen">
+
+    <!-- Banner 區塊開始 -->
+    <div class="w-full max-w-7xl mx-auto bg-white shadow-2xl overflow-hidden relative group">
+        
+        <!-- 背景裝飾 -->
+        <div class="absolute inset-0 bg-grid-pattern opacity-60"></div>
+
+        <div class="relative z-10 px-6 py-16 sm:px-12 sm:py-20 lg:px-16 lg:py-24 flex flex-col items-center justify-center text-center">
+            
+            <!-- 標題區塊 -->
+            <div class="mb-12">
+                <div class="flex items-center justify-center gap-3 mb-4">
+                    <div class="w-4 h-4 bg-brand-blue rounded-sm"></div>
+                    <h1 class="text-3xl sm:text-4xl md:text-5xl font-bold text-gray-800 tracking-tight">
+                        設計競賽教學經歷 <span class="text-brand-blue">(2015-2025)</span>
+                    </h1>
+                </div>
+                <p class="text-sm sm:text-base text-gray-500 font-medium">
+                    (截至 2025.12 有公開指導老師姓名或感謝狀)
+                </p>
+            </div>
+
+            <!-- 數據統計區塊 (響應式 Grid) -->
+            <div class="w-full grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-12 bg-white/80 backdrop-blur-sm p-8 sm:p-10 rounded-3xl shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-gray-100">
+                
+                <!-- 獲獎數據 -->
+                <div class="flex flex-col items-center justify-center p-4 transition duration-300 hover:scale-105">
+                    <p class="text-lg sm:text-xl font-bold text-gray-700 mb-2">累計指導同學獲獎</p>
+                    <div class="flex items-baseline gap-1 text-brand-red">
+                        <span class="text-6xl sm:text-7xl font-black counter-value" data-target="69">0</span>
+                        <span class="text-2xl sm:text-3xl font-bold">項</span>
+                    </div>
+                </div>
+
+                <!-- 入圍數據 -->
+                <div class="flex flex-col items-center justify-center p-4 md:border-l md:border-r border-gray-200 transition duration-300 hover:scale-105">
+                    <p class="text-lg sm:text-xl font-bold text-gray-700 mb-2">累計指導同學入圍</p>
+                    <div class="flex items-baseline gap-1 text-brand-blue">
+                        <span class="text-6xl sm:text-7xl font-black counter-value" data-target="49">0</span>
+                        <span class="text-2xl sm:text-3xl font-bold">項</span>
+                    </div>
+                </div>
+
+                <!-- 合計數據 -->
+                <div class="flex flex-col items-center justify-center p-4 transition duration-300 hover:scale-105">
+                    <p class="text-lg sm:text-xl font-bold text-gray-700 mb-2">合 計</p>
+                    <div class="flex items-baseline gap-1">
+                        <span class="text-7xl sm:text-8xl font-black counter-value text-colorful" data-target="118">0</span>
+                        <span class="text-2xl sm:text-3xl font-bold text-gray-700">項</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+    <!-- Banner 區塊結束 -->
+
+    <!-- 數字動畫腳本 -->
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const counters = document.querySelectorAll('.counter-value');
+            const speed = 150; // 數字跳動速度，越小越快
+
+            // 觸發動畫的 Intersection Observer
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.1
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const target = entry.target;
+                        animateCounter(target);
+                        observer.unobserve(target); // 只執行動畫一次
+                    }
+                });
+            }, observerOptions);
+
+            counters.forEach(counter => {
+                observer.observe(counter);
+            });
+
+            function animateCounter(counter) {
+                const targetValue = +counter.getAttribute('data-target');
+                let currentValue = 0;
+                
+                // 根據目標數字大小調整增量
+                const increment = targetValue / speed;
+
+                const updateCounter = () => {
+                    currentValue += increment;
+                    
+                    if (currentValue < targetValue) {
+                        counter.innerText = Math.ceil(currentValue);
+                        // 使用 requestAnimationFrame 讓動畫更流暢
+                        requestAnimationFrame(updateCounter);
+                    } else {
+                        counter.innerText = targetValue;
+                    }
+                };
+
+                updateCounter();
+            }
+        });
+    </script>
+</body>
+</html>

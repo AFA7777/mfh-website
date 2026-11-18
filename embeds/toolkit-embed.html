@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="zh-TW" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>產品開發思維：設計與定位全攻略</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Noto Sans TC -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans TC"', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                            900: '#1e3a8a',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Noto Sans TC', sans-serif; }
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+        .gradient-text {
+            background: linear-gradient(135deg, #2563eb, #7c3aed);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .hero-pattern {
+            background-color: #f8fafc;
+            background-image: radial-gradient(#e2e8f0 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+        .module-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .module-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased">
+
+    <!-- Navbar -->
+    <nav class="fixed w-full z-50 glass-nav transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <div class="flex items-center gap-2">
+                    <div class="bg-primary-600 p-2 rounded-lg text-white">
+                        <i data-lucide="lightbulb" class="w-5 h-5"></i>
+                    </div>
+                    <span class="font-bold text-xl tracking-tight text-slate-900">創新企劃<span class="text-primary-600">Toolkits</span></span>
+                </div>
+                <div class="hidden md:flex space-x-6 lg:space-x-8">
+                    <a href="#framework" class="text-sm lg:text-base text-slate-600 hover:text-primary-600 font-medium transition-colors">三大核心框架</a>
+                    <a href="#stage1" class="text-sm lg:text-base text-slate-600 hover:text-primary-600 font-medium transition-colors">Stage 1: 同理定向</a>
+                    <a href="#stage2" class="text-sm lg:text-base text-slate-600 hover:text-primary-600 font-medium transition-colors">Stage 2: 定義定性</a>
+                    <a href="#stage3" class="text-sm lg:text-base text-slate-600 hover:text-primary-600 font-medium transition-colors">Stage 3: 發想定位</a>
+                </div>
+                <!-- Mobile menu button -->
+                <div class="md:hidden flex items-center">
+                    <button class="text-slate-500 hover:text-slate-700 focus:outline-none">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="relative pt-32 pb-20 lg:pt-40 lg:pb-28 overflow-hidden hero-pattern">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center max-w-4xl mx-auto">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary-100 text-primary-700 text-sm font-semibold mb-6">
+                    <i data-lucide="layers" class="w-4 h-4"></i>
+                    <span>完整 9 項核心創意模組 (M1~M9)</span>
+                </div>
+                <h1 class="text-4xl md:text-5xl lg:text-6xl font-black mb-6 leading-tight">
+                    產品開發思維：<br />
+                    <span class="gradient-text">設計與定位全攻略</span>
+                </h1>
+                <p class="text-lg md:text-xl text-slate-600 mb-10 leading-relaxed max-w-3xl mx-auto">
+                    運用 Design Thinking 方法論建構，透過視覺化表單特色，從探索場域的「同理」、聚焦本質的「定義」，到確立設計目標的「企劃發想」，全面啟動創新思維。
+                </p>
+                <div class="flex flex-col sm:flex-row justify-center gap-4">
+                    <a href="#stage1" class="px-8 py-3.5 rounded-full bg-primary-600 text-white font-medium hover:bg-primary-700 shadow-lg shadow-primary-500/30 transition-all flex items-center justify-center gap-2">
+                        開始探索 9 大考具 <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </a>
+                    <a href="#framework" class="px-8 py-3.5 rounded-full bg-white text-slate-700 border border-slate-200 font-medium hover:bg-slate-50 hover:border-slate-300 transition-all flex items-center justify-center gap-2">
+                        了解開發進程
+                    </a>
+                    <!-- 集中統一下載按鈕 -->
+                    <a id="main-download-btn" href="https://drive.google.com/drive/folders/120Lg6BgsW1gNPzeSE-ctOp2S5NJaPUZ_?usp=sharing" target="_blank" rel="noopener noreferrer" class="px-8 py-3.5 rounded-full bg-slate-800 text-white font-medium hover:bg-slate-900 shadow-lg transition-all flex items-center justify-center gap-2">
+                        <i data-lucide="external-link" class="w-4 h-4"></i> 前往雲端下載完整教材
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Framework Overview Section -->
+    <section id="framework" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-bold text-slate-900 mb-4">產品開發三大進程</h2>
+                <div class="w-16 h-1 bg-primary-500 mx-auto rounded-full mb-4"></div>
+                <p class="text-slate-500 max-w-2xl mx-auto">創新企劃分為同理、定義、發想企劃三個階段，循序漸進導出精準的產品設計目標。</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Step 1 -->
+                <div class="relative p-8 bg-slate-50 rounded-2xl border border-slate-100 hover:border-blue-200 transition-colors group">
+                    <div class="w-14 h-14 bg-blue-100 rounded-xl flex items-center justify-center mb-6 text-blue-600">
+                        <i data-lucide="eye" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-slate-900">1. 同理定向 (Empathize)</h3>
+                    <p class="text-slate-600 mb-4 leading-relaxed text-sm">探索場域、探索需求、探索利益關係的起始點，洞見問題的關鍵時段。</p>
+                    <div class="bg-white px-3 py-2 rounded-lg border border-slate-100 text-xs font-bold text-slate-500 flex justify-between items-center">
+                        <span>包含模組：</span>
+                        <span class="text-blue-600 bg-blue-50 px-2 py-1 rounded">M1 - M4</span>
+                    </div>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="relative p-8 bg-slate-50 rounded-2xl border border-slate-100 hover:border-emerald-200 transition-colors group">
+                    <div class="w-14 h-14 bg-emerald-100 rounded-xl flex items-center justify-center mb-6 text-emerald-600">
+                        <i data-lucide="target" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-slate-900">2. 定義定性 (Define)</h3>
+                    <p class="text-slate-600 mb-4 leading-relaxed text-sm">探究主題本質及聚焦問題點，帶入同理階段資訊，分析市場現狀與優劣勢。</p>
+                    <div class="bg-white px-3 py-2 rounded-lg border border-slate-100 text-xs font-bold text-slate-500 flex justify-between items-center">
+                        <span>包含模組：</span>
+                        <span class="text-emerald-600 bg-emerald-50 px-2 py-1 rounded">M5 - M8</span>
+                    </div>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="relative p-8 bg-slate-50 rounded-2xl border border-slate-100 hover:border-purple-200 transition-colors group">
+                    <div class="w-14 h-14 bg-purple-100 rounded-xl flex items-center justify-center mb-6 text-purple-600">
+                        <i data-lucide="rocket" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-slate-900">3. 發想定位 (Ideate)</h3>
+                    <p class="text-slate-600 mb-4 leading-relaxed text-sm">統整所有研究資訊，為特定對象與情境，確立產品價值與最終設計目標。</p>
+                    <div class="bg-white px-3 py-2 rounded-lg border border-slate-100 text-xs font-bold text-slate-500 flex justify-between items-center">
+                        <span>包含模組：</span>
+                        <span class="text-purple-600 bg-purple-50 px-2 py-1 rounded">M9</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stage 1: Empathy Section -->
+    <section id="stage1" class="py-20 bg-slate-900 text-white relative overflow-hidden">
+        <div class="absolute inset-0 opacity-10">
+            <svg class="absolute w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                <defs><pattern id="grid-pattern-1" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M 40 0 L 0 0 0 40" fill="none" stroke="white" stroke-width="1"/></pattern></defs>
+                <rect width="100%" height="100%" fill="url(#grid-pattern-1)" />
+            </svg>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="mb-12">
+                <span class="text-blue-400 font-bold tracking-wider uppercase text-sm mb-2 block">Stage 1: Empathize</span>
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">同理考具 - 設計定向</h2>
+                <p class="text-slate-400 text-lg max-w-3xl">目標是探索場域、需求與利益關係的起始點。共包含 4 張視覺化表單核心模組，重點在於觀察與發現真實痛點。</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- M1 -->
+                <div class="bg-slate-800/80 backdrop-blur p-8 rounded-2xl border border-slate-700 hover:border-blue-500 module-card">
+                    <div class="flex justify-between items-start mb-6">
+                        <div class="w-12 h-12 rounded-full bg-blue-500/20 flex items-center justify-center text-blue-400">
+                            <i data-lucide="search" class="w-6 h-6"></i>
+                        </div>
+                        <span class="text-5xl font-black text-slate-700/50">M1</span>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-2">AEIOU 觀察法</h3>
+                    <p class="text-slate-400 leading-relaxed text-sm">訓練觀察力並記錄與主題相關的活動(A)、環境(E)、互動(I)、物件(O)與使用者(U)。撰寫心得，發掘值得探討的問題點。</p>
+                </div>
+
+                <!-- M2 -->
+                <div class="bg-slate-800/80 backdrop-blur p-8 rounded-2xl border border-slate-700 hover:border-pink-500 module-card">
+                    <div class="flex justify-between items-start mb-6">
+                        <div class="w-12 h-12 rounded-full bg-pink-500/20 flex items-center justify-center text-pink-400">
+                            <i data-lucide="heart-handshake" class="w-6 h-6"></i>
+                        </div>
+                        <span class="text-5xl font-black text-slate-700/50">M2</span>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-2">同理心地圖 (Empathy Map)</h3>
+                    <p class="text-slate-400 leading-relaxed text-sm">透過換位思考，理解使用者的心境。紀錄目標對象「說了什麼」、「做了什麼」、「想些什麼」與「感受如何」，進而發掘真正的痛點。</p>
+                </div>
+
+                <!-- M3 -->
+                <div class="bg-slate-800/80 backdrop-blur p-8 rounded-2xl border border-slate-700 hover:border-amber-500 module-card">
+                    <div class="flex justify-between items-start mb-6">
+                        <div class="w-12 h-12 rounded-full bg-amber-500/20 flex items-center justify-center text-amber-400">
+                            <i data-lucide="network" class="w-6 h-6"></i>
+                        </div>
+                        <span class="text-5xl font-black text-slate-700/50">M3</span>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-2">利害關係人 (Stakeholder)</h3>
+                    <p class="text-slate-400 leading-relaxed text-sm">全面盤點產品/服務周邊的主要及次要權益關係者。分析他們的影響力與參與度，以協助團隊在開發過程中做出更周全的決策。</p>
+                </div>
+
+                <!-- M4 -->
+                <div class="bg-slate-800/80 backdrop-blur p-8 rounded-2xl border border-slate-700 hover:border-emerald-500 module-card">
+                    <div class="flex justify-between items-start mb-6">
+                        <div class="w-12 h-12 rounded-full bg-emerald-500/20 flex items-center justify-center text-emerald-400">
+                            <i data-lucide="user-circle" class="w-6 h-6"></i>
+                        </div>
+                        <span class="text-5xl font-black text-slate-700/50">M4</span>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-2">人物誌 (Personas)</h3>
+                    <p class="text-slate-400 leading-relaxed text-sm">透過訪談，將真實數據轉化為具體虛構角色。了解其現況、背景、行為模式並挖掘問題點，作為後續企劃設計的具體指引。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stage 2: Define Section -->
+    <section id="stage2" class="py-20 bg-slate-50 relative border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="mb-12 text-center md:text-left">
+                <span class="text-emerald-600 font-bold tracking-wider uppercase text-sm mb-2 block">Stage 2: Define</span>
+                <h2 class="text-3xl md:text-4xl font-bold mb-4 text-slate-900">定義考具 - 產品定性分析</h2>
+                <p class="text-slate-600 text-lg max-w-3xl">探究主題本質及聚焦問題點。將同理階段獲得的資訊代入，運用此 4 張考具進行現狀、定位與可行性的交叉驗證。</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- M5 -->
+                <div class="bg-white p-6 rounded-2xl border border-slate-200 module-card relative overflow-hidden">
+                    <div class="absolute -right-4 -top-4 text-slate-50 font-black text-8xl z-0 pointer-events-none">M5</div>
+                    <div class="relative z-10">
+                        <div class="w-10 h-10 rounded-lg bg-red-50 flex items-center justify-center text-red-600 mb-4">
+                            <i data-lucide="pie-chart" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2 text-slate-900">SWOT 分析</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed">分析內部的優勢 (Strengths)、劣勢 (Weaknesses)，以及外部環境的機會 (Opportunities) 與威脅 (Threats)，找出突破口。</p>
+                    </div>
+                </div>
+
+                <!-- M6 -->
+                <div class="bg-white p-6 rounded-2xl border border-slate-200 module-card relative overflow-hidden">
+                    <div class="absolute -right-4 -top-4 text-slate-50 font-black text-8xl z-0 pointer-events-none">M6</div>
+                    <div class="relative z-10">
+                        <div class="w-10 h-10 rounded-lg bg-indigo-50 flex items-center justify-center text-indigo-600 mb-4">
+                            <i data-lucide="clipboard-list" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2 text-slate-900">5W1H 企劃表</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-3">釐清六大核心維度，確立產品的具體特質、使用情境與解決痛點，做為定性分析基準。</p>
+                        <div class="grid grid-cols-3 gap-1.5 text-[10px] text-center font-bold text-slate-500 mb-2">
+                            <div class="bg-slate-50 py-1 rounded border border-slate-100">WHO</div>
+                            <div class="bg-slate-50 py-1 rounded border border-slate-100">WHAT</div>
+                            <div class="bg-slate-50 py-1 rounded border border-slate-100">WHEN</div>
+                            <div class="bg-slate-50 py-1 rounded border border-slate-100">WHERE</div>
+                            <div class="bg-slate-50 py-1 rounded border border-slate-100">WHY</div>
+                            <div class="bg-indigo-50 py-1 rounded border border-indigo-100 text-indigo-600">HOW</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- M7 -->
+                <div class="bg-white p-6 rounded-2xl border border-slate-200 module-card relative overflow-hidden">
+                    <div class="absolute -right-4 -top-4 text-slate-50 font-black text-8xl z-0 pointer-events-none">M7</div>
+                    <div class="relative z-10">
+                        <div class="w-10 h-10 rounded-lg bg-cyan-50 flex items-center justify-center text-cyan-600 mb-4">
+                            <i data-lucide="arrow-right-left" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2 text-slate-900">BA表 & 優勢表</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed">列出產品特色優勢，並運用 Before/After 表格對比使用者「使用前」的痛點與「使用後」獲得的效益，具體化產品價值。</p>
+                    </div>
+                </div>
+
+                <!-- M8 -->
+                <div class="bg-white p-6 rounded-2xl border border-slate-200 module-card relative overflow-hidden">
+                    <div class="absolute -right-4 -top-4 text-slate-50 font-black text-8xl z-0 pointer-events-none">M8</div>
+                    <div class="relative z-10">
+                        <div class="w-10 h-10 rounded-lg bg-orange-50 flex items-center justify-center text-orange-600 mb-4">
+                            <i data-lucide="triangle" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2 text-slate-900">三角交叉檢測表</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed">透過不同的思考維度進行交叉檢視（例如使用者需求、商業可行性、技術可行性），確保設計概念均衡且具備落地潛力。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stage 3: Ideate Section -->
+    <section id="stage3" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="mb-12 text-center">
+                <span class="text-purple-600 font-bold tracking-wider uppercase text-sm mb-2 block">Stage 3: Ideate & Position</span>
+                <h2 class="text-3xl md:text-4xl font-bold mb-4 text-slate-900">企劃考具 - 設計定位</h2>
+                <p class="text-slate-600 text-lg max-w-3xl mx-auto">統整前述所有調查與分析，將概念收斂為具體的設計目標與價值承諾。</p>
+            </div>
+
+            <div class="max-w-4xl mx-auto">
+                <!-- M9: Value Proposition -->
+                <div class="bg-purple-50/50 p-8 md:p-10 rounded-3xl border border-purple-100 shadow-sm">
+                    <div class="flex items-center gap-4 mb-6">
+                        <div class="w-14 h-14 bg-white rounded-2xl shadow-sm flex items-center justify-center text-purple-600 font-black text-xl border border-purple-100">
+                            M9
+                        </div>
+                        <h3 class="text-2xl font-bold text-slate-900">價值主張圖 (Value Proposition)</h3>
+                    </div>
+                    <p class="text-slate-600 mb-8 leading-relaxed text-lg">
+                        對接「顧客畫像」與「價值地圖」。確保你的產品服務所創造的利益、消弭的痛點，能完美契合顧客必須完成的任務。這是確立產品是否具有市場吸引力的最終防線。
+                    </p>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-8">
+                        <div class="bg-white p-6 rounded-2xl border border-purple-100 shadow-sm relative overflow-hidden">
+                            <div class="absolute -right-4 -top-4 opacity-5 pointer-events-none">
+                                <i data-lucide="gift" class="w-32 h-32 text-purple-600"></i>
+                            </div>
+                            <div class="text-purple-600 mb-3"><i data-lucide="gift" class="w-8 h-8"></i></div>
+                            <h4 class="font-bold text-slate-800 text-lg mb-2">價值地圖 (產品面)</h4>
+                            <ul class="text-sm text-slate-500 space-y-2">
+                                <li class="flex items-center gap-2"><div class="w-1.5 h-1.5 rounded-full bg-purple-400"></div> 產品與服務</li>
+                                <li class="flex items-center gap-2"><div class="w-1.5 h-1.5 rounded-full bg-purple-400"></div> 痛點解藥</li>
+                                <li class="flex items-center gap-2"><div class="w-1.5 h-1.5 rounded-full bg-purple-400"></div> 獲益引擎</li>
+                            </ul>
+                        </div>
+                        <div class="bg-white p-6 rounded-2xl border border-blue-100 shadow-sm relative overflow-hidden">
+                            <div class="absolute -right-4 -top-4 opacity-5 pointer-events-none">
+                                <i data-lucide="user" class="w-32 h-32 text-blue-600"></i>
+                            </div>
+                            <div class="text-blue-500 mb-3"><i data-lucide="user" class="w-8 h-8"></i></div>
+                            <h4 class="font-bold text-slate-800 text-lg mb-2">顧客畫像 (需求面)</h4>
+                            <ul class="text-sm text-slate-500 space-y-2">
+                                <li class="flex items-center gap-2"><div class="w-1.5 h-1.5 rounded-full bg-blue-400"></div> 顧客任務</li>
+                                <li class="flex items-center gap-2"><div class="w-1.5 h-1.5 rounded-full bg-blue-400"></div> 痛點</li>
+                                <li class="flex items-center gap-2"><div class="w-1.5 h-1.5 rounded-full bg-blue-400"></div> 獲益</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-950 py-10 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="flex items-center justify-center gap-2 mb-4">
+                <i data-lucide="lightbulb" class="w-5 h-5 text-primary-500"></i>
+                <span class="font-bold text-xl text-white">創新企劃<span class="text-primary-500">Toolkits</span></span>
+            </div>
+            <p class="text-slate-400 text-sm max-w-xl mx-auto">
+                彙整自產品開發與創新企劃教學資源。<br/>
+                結合 Design Thinking 與實務視覺化表單，從同理定向到企劃定位，9 張核心考具協助團隊啟發無窮設計思維。
+            </p>
+            <div class="mt-8 pt-8 border-t border-slate-800 text-slate-600 text-xs">
+                &copy; 2026 Innovation Planning Toolkits (M1-M9). All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- 預覽環境專用：防阻擋彈出視窗 (Modal) -->
+    <div id="fallback-modal" class="fixed inset-0 z-[100] hidden flex items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4 transition-opacity">
+        <div class="bg-white p-8 rounded-3xl shadow-2xl max-w-md w-full relative">
+            <div class="w-12 h-12 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center mb-5">
+                <i data-lucide="info" class="w-6 h-6"></i>
+            </div>
+            <h3 class="text-2xl font-bold text-slate-900 mb-2">取得下載連結</h3>
+            <p class="text-slate-600 mb-6 text-sm leading-relaxed">
+                因為目前的「預覽畫面」有安全防護，無法直接為您開啟 Google Drive。<br><br>
+                請點擊下方按鈕複製連結，並在<b>新的瀏覽器分頁</b>中貼上，即可順利下載檔案！
+            </p>
+            <div class="relative mb-8">
+                <input type="text" id="drive-url-input" readonly value="https://drive.google.com/drive/folders/120Lg6BgsW1gNPzeSE-ctOp2S5NJaPUZ_?usp=sharing" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm text-slate-600 focus:outline-none pr-24">
+                <button onclick="copyLink(this)" class="absolute right-1.5 top-1.5 bottom-1.5 px-4 bg-primary-600 hover:bg-primary-700 text-white rounded-lg text-sm font-medium transition-colors flex items-center gap-1.5">
+                    <i data-lucide="copy" class="w-4 h-4"></i> 複製
+                </button>
+            </div>
+            <div class="flex justify-end">
+                <button onclick="document.getElementById('fallback-modal').classList.add('hidden')" class="px-6 py-2.5 rounded-xl font-medium text-slate-500 hover:bg-slate-100 transition-colors w-full sm:w-auto">
+                    關閉視窗
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Initialize Icons & Setup Download Logic -->
+    <script>
+        lucide.createIcons();
+
+        // 複製連結功能
+        function copyLink(btn) {
+            const input = document.getElementById('drive-url-input');
+            input.select();
+            document.execCommand('copy');
+            
+            const originalHTML = btn.innerHTML;
+            btn.innerHTML = '<i data-lucide="check" class="w-4 h-4"></i> 已複製';
+            btn.classList.replace('bg-primary-600', 'bg-emerald-500');
+            btn.classList.replace('hover:bg-primary-700', 'hover:bg-emerald-600');
+            lucide.createIcons();
+            
+            setTimeout(() => {
+                btn.innerHTML = originalHTML;
+                btn.classList.replace('bg-emerald-500', 'bg-primary-600');
+                btn.classList.replace('hover:bg-emerald-600', 'hover:bg-primary-700');
+                lucide.createIcons();
+            }, 2000);
+        }
+
+        // 攔截下載按鈕
+        document.getElementById('main-download-btn').addEventListener('click', function(e) {
+            // 偵測是否被困在 iframe (預覽環境) 中
+            if (window.self !== window.top) {
+                e.preventDefault(); // 阻止原先會導致 ERR_BLOCKED_BY_RESPONSE 的跳轉
+                document.getElementById('fallback-modal').classList.remove('hidden');
+            }
+            // 若為正常瀏覽器環境，則直接讓 target="_blank" 運作，不會觸發此 Modal
+        });
+    </script>
+</body>
+</html>

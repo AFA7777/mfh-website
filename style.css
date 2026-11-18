@@ -1,0 +1,198 @@
+/* 沿用舊版 Wix 網站的版型：1280 寬、白色頁首、灰底內容區、白色頁尾 */
+:root{
+  --grey:#f0f0f0;
+  --dark:#1b1b1b;
+  --ink:#000;
+  --sans:"Nunito Sans","Avenir","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+  --head:"Raleway","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--ink);font-family:var(--sans);font-weight:300;font-size:16px;line-height:1.6}
+a{color:inherit}
+img{max-width:100%;height:auto;display:block}
+
+/* ---------- 頁首 ---------- */
+.site-header{background:#fff;height:249px;padding-top:86px}
+.wrap{max-width:1280px;margin:0 auto;padding:0 80px}
+.logo{display:inline-block;font:italic 700 22px/1.4 var(--sans);text-decoration:none;margin-top:13px}
+.tagline{margin:4px 0 0;font-size:14px;font-weight:400;line-height:1.4}
+.header-bar{display:flex;justify-content:space-between;align-items:flex-start;margin-top:24px;padding-top:16px;border-top:1px solid #000;height:72px}
+.header-bar nav{display:flex;flex-wrap:wrap;gap:0 20px}
+.header-bar nav a,.mail{font-size:14px;font-weight:400;text-decoration:none;line-height:1.5}
+.header-bar nav a:hover{opacity:.6}
+.header-bar nav a[aria-current]{opacity:.6}
+.mail{font-size:13.5px;font-weight:300}
+.mail:hover{text-decoration:underline}
+
+/* ---------- 共用區塊 ---------- */
+.grey{background:var(--grey)}
+.sec-title{font:300 40px/1.3 var(--head);letter-spacing:.06em;text-align:center;margin:0}
+.sec-title.en{letter-spacing:.04em}
+.sec-sub{font:300 16px/1.5 var(--sans);text-align:center;margin:4px 0 0;letter-spacing:.02em}
+.banner{width:100%;height:auto;object-fit:cover}
+.prose{max-width:780px;margin:0 auto;font-size:15px;line-height:2;font-weight:400;text-align:center}
+
+/* ---------- 首頁 ---------- */
+.home{background:var(--dark);height:440px;display:flex;justify-content:center;align-items:center;gap:26px;padding:0 20px}
+.home-quote{width:260px;transform:translateX(18px);text-align:center;color:#fff;flex:none}
+.home-quote .q1{font-size:19px;margin:0 0 8px;font-weight:400}
+.home-quote .q2{font-size:12px;margin:0;font-weight:300}
+.home-photo{width:630px;height:auto;flex:none}
+.is-home + .site-footer{min-height:320px;padding-top:100px}
+
+/* ---------- 工作經歷 ---------- */
+.work{padding:118px 20px 138px;text-align:center}
+.avatar{width:200px;height:200px;border-radius:50%;object-fit:cover;margin:0 auto}
+.name{font:400 40px/1.3 var(--head);letter-spacing:.06em;margin:16px 0 0}
+.now{font:300 20px/1.65 var(--sans);margin:8px auto 0;max-width:800px}
+.now i{font-weight:700}
+.courses{font-size:15px;font-weight:400;margin:6px 0 0}
+.jobs{max-width:940px;margin:52px auto 0;text-align:left}
+.job{display:grid;grid-template-columns:240px 1fr;gap:0 0;padding:0 0 38px 0;margin-left:0;min-height:100px}
+.job{padding-left:0}
+.jobs{padding:0 0 0 0}
+.job h3{font:300 22px/1.4 var(--head);margin:0;max-width:220px;text-transform:uppercase;letter-spacing:0}
+.job h3 a{text-decoration:none}
+.job h3 a:hover{text-decoration:underline}
+.job p{margin:6px 0 0;font-size:15px;font-weight:400}
+.job p b{font-weight:700}
+
+/* ---------- 設計觀點 ---------- */
+.perspective{padding:85px 20px 0}
+.carousel{position:relative;max-width:1280px;margin:150px auto 0;padding:0 0 82px}
+.slides{min-height:440px}
+.slide{display:none;grid-template-columns:460px 1fr;gap:0;max-width:980px;margin:0 auto;align-items:start}
+.slide.is-active{display:grid}
+.slide img{width:460px;height:440px;object-fit:cover}
+.slide-text{text-align:center;padding:90px 0 0;font-weight:400}
+.slide-text h3{font:400 22px/1.4 var(--sans);margin:0 0 28px;color:#222}
+.slide-text p{margin:0;font-size:16px}
+.slide-text .stars{margin-top:28px}
+.slide-text .stars p{margin:0 0 6px;line-height:1.7}
+.arrow{position:absolute;top:190px;background:none;border:0;padding:12px;color:#222;cursor:pointer;opacity:.7}
+.arrow:hover{opacity:1}
+.arrow.prev{left:62px}.arrow.next{right:62px}
+.dots{position:absolute;left:0;right:0;bottom:42px;display:flex;justify-content:center;gap:14px}
+.dot{width:8px;height:8px;border-radius:50%;border:0;padding:0;background:#000;cursor:pointer}
+.dot.is-active{background:transparent;box-shadow:0 0 0 2px #000 inset;width:10px;height:10px;margin:-1px}
+.awards{padding:60px 20px 150px;background:#fff}
+.awards ul{list-style:none;margin:70px auto 0;padding:0;max-width:830px}
+.awards li{margin:0 0 62px}
+.awards h4{font:300 20px/1.5 var(--head);margin:0;letter-spacing:.01em}
+.awards li p{margin:2px 0 0;font-size:15px;font-weight:300;color:#333}
+
+/* ---------- 指導競賽 ---------- */
+.stats-wrap{max-width:980px;margin:0 auto}
+.embed{display:block;width:100%;border:0}
+.embed.stats{height:546px}
+.contest{padding:80px 20px 130px}
+.entries{list-style:none;margin:60px auto 0;padding:0;max-width:560px}
+.entries li{margin:0 0 31px;font-size:16px;font-weight:400;line-height:1.97;word-break:break-word}
+.entries a{text-decoration:none;color:inherit}
+.entries a:hover{text-decoration:underline}
+
+/* ---------- 計畫案 ---------- */
+.projects{padding:108px 20px 380px}
+.plist{list-style:disc;margin:68px auto 0;padding:0;max-width:900px;text-align:center;list-style-position:inside;font-size:15px;font-weight:400}
+.plist li{margin:0 0 14px;line-height:1.8}
+.plist a{text-decoration:underline}
+
+/* ---------- 創新企劃工具 ---------- */
+.toolkit-cover{max-width:980px;margin:0 auto}
+.toolkit-cover img{width:100%}
+.embed.toolkit{height:4400px}
+
+
+/* ---------- 頁尾 ---------- */
+.site-footer{background:#fff;text-align:center;font-size:14px;font-weight:300;padding:40px 20px 56px;line-height:2}
+.site-footer p{margin:0}
+.site-footer .copy{margin-top:80px;font-size:13.5px}
+
+/* ---------- 手機 ---------- */
+@media (max-width:860px){
+  .site-header{height:auto;padding:28px 0 0}
+  .wrap{padding:0 20px}
+  .header-bar{flex-direction:column;align-items:flex-start;height:auto;gap:6px;padding:12px 0 14px}
+  .header-bar nav{gap:2px 16px}
+  .home{flex-direction:column;height:auto;padding:40px 20px}
+  .home-quote{width:auto}
+  .home-photo{width:100%;max-width:630px}
+  .work{padding:56px 20px 70px}
+  .name{font-size:32px}
+  .now{font-size:17px}
+  .job{grid-template-columns:1fr;padding-bottom:26px}
+  .job h3{max-width:none;font-size:19px}
+  .sec-title{font-size:32px}
+  .perspective{padding-top:60px}
+  .slide.is-active{grid-template-columns:1fr}
+  .slide img{width:100%;height:auto;aspect-ratio:460/352;max-width:460px;margin:0 auto}
+  .slide-text{padding:24px 40px 0}
+  .slides{min-height:0}
+  .arrow{top:120px}.arrow.prev{left:0}.arrow.next{right:0}
+  .contest,.awards,.projects{padding-left:20px;padding-right:20px}
+  .projects{padding-bottom:120px}
+  .plist{list-style-position:outside;text-align:left;padding-left:20px}
+  .embed.stats{height:420px}
+}
+
+/* ---------- 線上討論（密碼頁 + 助教） ---------- */
+body.locked{overflow:hidden}
+.gate{position:fixed;inset:0;z-index:100;background:#fff;display:flex;align-items:center;justify-content:center}
+.gate[hidden]{display:none}
+.gate-close{position:absolute;top:60px;right:64px;display:block;line-height:0}
+.gate form{width:175px;text-align:center;margin-top:-40px}
+.gate h2{font:400 56px/1.2 var(--head);margin:0}
+.gate form>p{margin:6px 0 0;font-size:16px;font-weight:400;white-space:nowrap;margin-left:-30px;margin-right:-30px}
+.gate input{display:block;width:175px;margin:62px 0 0;border:0;border-bottom:1px solid #a9bcc3;padding:4px 2px;font:400 16px/1.4 var(--sans);outline:0;background:transparent;text-align:left}
+.gate input:focus{border-bottom-color:#4a6670}
+.gate button{display:block;width:175px;height:48px;margin-top:52px;border:0;background:#adbcc1;color:#fff;font:400 16px var(--sans);cursor:pointer}
+.gate button:hover:not(:disabled){background:#8fa3aa}
+.gate-err{color:#b3261e;font-size:14px!important;margin:12px -30px 0!important}
+.gate-err[hidden]{display:none}
+.is-online + .site-footer{padding-top:60px}
+
+.a-title{height:135px;text-align:center;padding-top:36px}
+.a-title h1{font:400 56px/1.2 var(--head);color:#bfbfbf;margin:0;letter-spacing:.02em}
+.a-hero{position:relative;height:728px;overflow:hidden}
+.a-hero img{display:block;width:100%;height:100%;object-fit:cover}
+.a-hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:254px;background:linear-gradient(to bottom,rgba(255,255,255,0),rgba(255,255,255,.55) 35%,rgba(255,255,255,.6))}
+.a-hero-text{z-index:1}
+.a-hero-text{position:absolute;left:50%;top:517px;width:470px;transform:translateX(-50%)}
+.a-hero-text h2{font:400 26px/1.3 var(--head);margin:0;padding-bottom:20px;border-bottom:1px solid #000;text-align:center}
+.a-hero-text p{margin:16px 0 0;font-size:18px;line-height:31.5px;font-weight:400}
+.staff{position:relative;width:1280px;max-width:100%;margin:0 auto}
+.staff-mina{height:820px}
+.staff-ken{height:611px}
+.staff-ken::before{content:"";position:absolute;left:150px;right:150px;top:0;border-top:1px solid #000}
+.staff .who{position:absolute;left:227px}
+.staff-mina .who{top:107px}.staff-ken .who{top:39px}
+.who .duty{margin:0;font:400 19px/22px var(--head)}
+.who h2{margin:5px 0 0;font:400 38px/45px var(--head)}
+.who .u{text-decoration:underline;text-underline-offset:4px}
+.staff .info{position:absolute;left:199px}
+.staff-mina .info{top:264px}.staff-ken .info{top:222px}
+.info p{margin:0;font-size:16px}
+.info .lab{font-weight:700;line-height:19px}
+.info .val{font-weight:400;line-height:29px;margin-top:6px}
+.info .blk{margin-top:32px}
+.assistant-chat{position:absolute;left:492px;top:61px;width:587px;height:719px;border:0;background:#fff}
+.ken-card{position:absolute;left:728px;top:81px;width:115px;text-align:center;text-decoration:none}
+.ken-card img{width:115px;height:115px;border-radius:50%;object-fit:cover}
+.ken-card span{display:block;margin:12px -20px 0;color:#3d9be9;font-size:15px;white-space:nowrap}
+.ken-card:hover span{text-decoration:underline}
+@media (max-width:1100px){
+  .staff{width:auto}
+  .staff-mina,.staff-ken{height:auto;padding:50px 24px}
+  .staff-ken::before{left:24px;right:24px}
+  .staff .who,.staff .info,.assistant-chat,.ken-card{position:static;width:auto}
+  .staff .info{margin-top:28px}
+  .assistant-chat{display:block;width:100%;height:640px;margin-top:36px}
+  .ken-card{display:block;width:115px;margin:30px 0 0}
+  .a-hero{height:520px}
+  .a-hero-text{top:auto;bottom:40px;width:calc(100% - 40px);max-width:470px;background:rgba(255,255,255,.7);padding:16px}
+  .a-hero-text h2{font-size:22px}
+  .a-hero-text p{font-size:16px;line-height:1.7}
+  .a-title h1{font-size:40px}
+  .gate-close{top:24px;right:24px}
+}

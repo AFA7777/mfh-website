@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="zh-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Mina 助教</title></head><body>
+<style>
+    html, body { height: 100%; margin: 0; }
+    #mina-app * { box-sizing: border-box; }
+    #mina-app {
+        height: 100%;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        background: #fff;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+    }
+
+    /* 角色頭像區 */
+    #mina-app .avatar-bar { padding: 20px; display: flex; justify-content: center; border-bottom: 1px solid #f0f0f0; flex-shrink: 0; }
+    #mina-app .avatar-bar img { width: 120px; height: 120px; border-radius: 50%; object-fit: cover; border: 4px solid #f3f4f6; background: #eee; }
+
+    /* 對話區 */
+    #mina-app .chat-box { flex: 1; padding: 20px; overflow-y: auto; background: #f8fafc; display: flex; flex-direction: column; gap: 12px; }
+    #mina-app .message { max-width: 85%; padding: 12px 18px; border-radius: 15px; font-size: 15px; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; }
+    #mina-app .user-msg { background: #2563eb; color: #fff; align-self: flex-end; border-bottom-right-radius: 4px; }
+    #mina-app .ai-msg { background: #fff; color: #1f2937; align-self: flex-start; border: 1px solid #e5e7eb; border-bottom-left-radius: 4px; }
+    #mina-app .error-msg { background: #fef2f2; color: #b91c1c; align-self: flex-start; border: 1px solid #fecaca; }
+
+    /* 打字動畫。Dify 會等整段生成完才回傳，中間有 4 秒以上是空白的，
+       靜態文字看起來像當機，用跳動的點讓等待像正常對話。 */
+    #mina-app .typing { display: flex; gap: 5px; align-items: center; padding: 4px 0; }
+    #mina-app .typing span { width: 8px; height: 8px; border-radius: 50%; background: #cbd5e1; animation: mina-bounce 1.4s infinite ease-in-out both; }
+    #mina-app .typing span:nth-child(2) { animation-delay: .16s; }
+    #mina-app .typing span:nth-child(3) { animation-delay: .32s; }
+    @keyframes mina-bounce { 0%, 80%, 100% { transform: scale(.7); opacity: .5; } 40% { transform: scale(1); opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { #mina-app .typing span { animation: none; opacity: .7; } }
+
+    /* 輸入區 */
+    #mina-app .status { font-size: 13px; color: #94a3b8; text-align: center; padding: 6px 0; background: #fff; min-height: 24px; flex-shrink: 0; }
+    #mina-app .input-area { padding: 16px 20px 20px; background: #fff; border-top: 1px solid #eee; display: flex; gap: 12px; flex-shrink: 0; }
+    #mina-app input[type="text"] { flex: 1; min-width: 0; padding: 12px 16px; border: 1px solid #ddd; border-radius: 10px; outline: none; font-size: 15px; font-family: inherit; }
+    #mina-app input[type="text"]:focus { border-color: #2563eb; }
+    #mina-app button { padding: 12px 28px; background: #2563eb; color: #fff; border: none; border-radius: 10px; font-weight: 600; font-size: 15px; font-family: inherit; cursor: pointer; transition: .2s; }
+    #mina-app button:hover:not(:disabled) { background: #1d4ed8; }
+    #mina-app button:disabled { background: #93b4f5; cursor: not-allowed; }
+</style>
+
+<div id="mina-app">
+    <div class="avatar-bar">
+        <img src="../images/mina.jpg"
+             alt="Mina 的頭像" onerror="this.style.visibility='hidden'">
+    </div>
+
+    <div class="chat-box" id="mina-chat" role="log" aria-live="polite"></div>
+    <div class="status" id="mina-status" role="status"></div>
+
+    <form class="input-area" id="mina-form" autocomplete="off">
+        <input type="text" id="mina-input" placeholder="找助教看看" aria-label="輸入訊息">
+        <button type="submit" id="mina-send">發送</button>
+    </form>
+</div>
+
+<script>
+(function () {
+    'use strict';
+
+    // ===================================================================
+    // Mina 助教 — Wix HTML 嵌入版
+    // 貼進 Wix：新增 → 嵌入程式碼 → 內嵌 HTML → 選「代碼」，整份貼上。
+    // 註：Wix 會把 HTML 註解整段剝除，所以說明寫在 JS 註解裡。
+    //
+    // ★ 換後端時只要改下面這一行 ★
+    //   必須是 https 開頭、結尾不要斜線。
+    //   後端的 ALLOWED_ORIGINS 也要包含這個 Wix iframe 的來源，
+    //   否則瀏覽器會擋掉跨網域請求。
+    //
+    // API key 不在這份檔案裡，也不該出現在這裡。
+    // ===================================================================
+    var BACKEND_URL = 'https://dify-chat.onrender.com';
+
+    var chatBox = document.getElementById('mina-chat');
+    var statusEl = document.getElementById('mina-status');
+    var form = document.getElementById('mina-form');
+    var input = document.getElementById('mina-input');
+    var sendBtn = document.getElementById('mina-send');
+
+    var conversationId = '';
+    var sending = false;
+
+    // 身分權杖由伺服器簽發。localStorage 在部分隱私模式會擲錯，故退回記憶體暫存。
+    var memoryToken = '';
+    function getToken() {
+        try { return localStorage.getItem('mina_session') || ''; } catch (e) { return memoryToken; }
+    }
+    function setToken(t) {
+        memoryToken = t;
+        try { localStorage.setItem('mina_session', t); } catch (e) { /* 隱私模式，用記憶體就好 */ }
+    }
+
+    form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        send();
+    });
+
+    function send() {
+        if (sending) return;
+        var text = input.value.trim();
+        if (!text) return;
+
+        // 後端網址還沒改的話，給一個看得懂的訊息，而不是莫名的連線錯誤。
+        if (BACKEND_URL.indexOf('你的後端網址') !== -1 || BACKEND_URL.indexOf('https://') !== 0) {
+            addMessage('尚未設定後端網址：請編輯這段嵌入程式碼最上方的 BACKEND_URL，改成你部署好的後端 https 網址。', 'error-msg');
+            return;
+        }
+
+        addMessage(text, 'user-msg');
+        input.value = '';
+        setSending(true);
+        statusEl.textContent = '';
+
+        // 泡泡先放跳動的點，收到內容再換成文字
+        var bubble = addMessage('', 'ai-msg');
+        var dots = document.createElement('div');
+        dots.className = 'typing';
+        dots.appendChild(document.createElement('span'));
+        dots.appendChild(document.createElement('span'));
+        dots.appendChild(document.createElement('span'));
+        bubble.appendChild(dots);
+
+        // 免費方案閒置後會休眠，冷啟動約需 50 秒。等太久時說明原因，
+        // 否則使用者只看到一片空白，會以為壞了。
+        var slowTimer = setTimeout(function () {
+            statusEl.textContent = '助教打字回覆中，請稍等…';
+        }, 8000);
+        function clearSlow() { clearTimeout(slowTimer); statusEl.textContent = ''; }
+
+        var answer = '';
+
+        var headers = { 'Content-Type': 'application/json' };
+        var token = getToken();
+        if (token) headers['X-Dify-Session'] = token;
+
+        fetch(BACKEND_URL + '/api/chat', {
+            method: 'POST',
+            headers: headers,
+            body: JSON.stringify({ query: text, conversation_id: conversationId })
+        }).then(function (res) {
+            var fresh = res.headers.get('X-Dify-Session');
+            if (fresh) setToken(fresh);
+
+            if (!res.ok) {
+                return res.json().catch(function () { return {}; }).then(function (d) {
+                    throw new Error(d.message || ('伺服器回應 ' + res.status));
+                });
+            }
+            return pump(res.body.getReader(), new TextDecoder(), '');
+        }).then(function () {
+            if (!answer) {
+                bubble.remove();
+                addMessage('（沒有收到回覆內容）', 'error-msg');
+            }
+            clearSlow();
+        }).catch(function (err) {
+            if (!answer) bubble.remove();
+            addMessage('發生錯誤：' + (err.message || '無法連線'), 'error-msg');
+            clearSlow();
+        }).then(function () {
+            setSending(false);
+        });
+
+        // 讀取 SSE 串流：切 \n\n，取 data: 行
+        function pump(reader, decoder, buffer) {
+            return reader.read().then(function (r) {
+                if (r.done) return;
+                buffer += decoder.decode(r.value, { stream: true });
+
+                var idx;
+                while ((idx = buffer.indexOf('\n\n')) !== -1) {
+                    var raw = buffer.slice(0, idx);
+                    buffer = buffer.slice(idx + 2);
+                    raw.split('\n').forEach(function (line) {
+                        if (line.indexOf('data:') !== 0) return;
+                        var payload = line.slice(5).trim();
+                        if (!payload || payload === '[DONE]') return;
+                        var ev;
+                        try { ev = JSON.parse(payload); } catch (e) { return; }
+                        handleEvent(ev);
+                    });
+                }
+                return pump(reader, decoder, buffer);
+            });
+        }
+
+        function handleEvent(ev) {
+            if (ev.conversation_id) conversationId = ev.conversation_id;
+
+            if (ev.event === 'message' || ev.event === 'agent_message') {
+                answer += ev.answer || '';
+            } else if (ev.event === 'message_replace') {
+                answer = ev.answer || '';
+            } else if (ev.event === 'error') {
+                throw new Error(ev.message || '產生回覆時發生錯誤');
+            } else {
+                return;
+            }
+            clearSlow();
+            bubble.textContent = answer; // 一併清掉打字動畫節點
+            scrollDown();
+        }
+    }
+
+    // 用 textContent 建節點，絕不把訊息當 HTML 解析（防 XSS）
+    function addMessage(text, cls) {
+        var div = document.createElement('div');
+        div.className = 'message ' + cls;
+        div.textContent = text;
+        chatBox.appendChild(div);
+        scrollDown();
+        return div;
+    }
+
+    function setSending(v) {
+        sending = v;
+        sendBtn.disabled = v;
+        input.disabled = v;
+        if (!v) input.focus();
+    }
+
+    function scrollDown() { chatBox.scrollTop = chatBox.scrollHeight; }
+})();
+</script>
+
+</body></html>
